@@ -1,0 +1,23 @@
+
+const express = require("express");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+app.use(express.static("public"));
+
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "ok",
+    project: "AMA P2P"
+  });
+});
+
+app.get("/", (req, res) => {
+  res.send("AMA P2P server is running");
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`AMA P2P started on port ${PORT}`);
+});
